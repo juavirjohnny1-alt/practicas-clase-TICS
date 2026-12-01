@@ -130,8 +130,10 @@ if (password==contraseña):
             corral2=[] #HEMBRAS
             for bovino in ganados:
                 if bovino["Sexo"].lower() in ["macho", "m"]:
+                    bovino["Corral"]=1
                     corral1.append(bovino)
                 elif bovino["Sexo"].lower() in ["hembra", "h"]:
+                    bovino["Corral"]=2
                     corral2.append(bovino)
                 else:
                     print("El bovino no es ni macho ni hembra")
