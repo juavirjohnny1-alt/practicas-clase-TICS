@@ -2,13 +2,36 @@ import tkinter as tk
 from tkinter import messagebox
 import math
 def sumar():
-    messagebox.showinfo("SUMA")
+    numero1=float(caja_num1.get())
+    numero2=float(caja_num2.get())
+    resultado=numero1+numero2
+    messagebox.showinfo("SUMA", f"Resultado: {resultado}")
 def restar():
-    messagebox.showinfo("RESTA")
+    numero1=float(caja_num1.get())
+    numero2=float(caja_num2.get())
+    resultado=numero1-numero2
+    messagebox.showinfo("RESTA", f"Resultado: {resultado}")
 def multiplicar():
-    messagebox.showinfo("MULTIPLICAR")
+    numero1=float(caja_num1.get())
+    numero2=float(caja_num2.get())
+    resultado=numero1*numero2
+    messagebox.showinfo("MULTIPLICAR", f"Resultado: {resultado}")
 def dividir():
-    messagebox.showinfo("DIVIDIR")
+    numero1=float(caja_num1.get())
+    numero2=float(caja_num2.get())
+    resultado=numero1/numero2
+    messagebox.showinfo("DIVIDIR", f"Resultado: {resultado}")
+def raizCuadrada():
+    numero1=float(caja_num1.get())
+    resultado=math.sqrt(numero1)
+    messagebox.showinfo("RAÍZ CUADRADA", f"Resultado: {resultado}")
+def potencia():
+    numero1=float(caja_num1.get())
+    numero2=float(caja_num2.get())
+    resultado=math.pow(numero1, numero2)
+    messagebox.showinfo("POTENCIA", f"Resultado: {resultado}")
+
+
 #Crear ventana 
 ventana=tk.Tk()
 ventana.title("CALCULADORA")
@@ -32,5 +55,10 @@ boton_multiplicar=tk.Button(ventana, text="Multiplicar", width=10, command=multi
 boton_multiplicar.grid(row=3, column=0, padx=5, pady=5)
 boton_dividir=tk.Button(ventana, text="Dividir", width=10, command=dividir)
 boton_dividir.grid(row=3, column=1, padx=5, pady=5)
+boton_raizCuadrada=tk.Button(ventana, text="Raíz Cuadrada", width=10, command=raizCuadrada)
+boton_raizCuadrada.grid(row=4, column=0, padx=5, pady=5)
+boton_potencia=tk.Button(ventana, text="Potencia", width=10, command=potencia)
+boton_potencia.grid(row=4, column=1, padx=5, pady=5)
+
 #Iniciar la interfaz gráfica
 ventana.mainloop()
